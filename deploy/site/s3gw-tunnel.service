@@ -1,0 +1,18 @@
+# /etc/systemd/system/s3gw-tunnel.service на minio2 (docs/site-reverse.md).
+# Открывает на ВМ нового S3 порт 127.0.0.1:19000, за которым MinIO этой машины.
+# Идёт внутри HTTPS-порта нового S3, адрес — в /etc/s3gw-tunnel/ssh_config.
+[Unit]
+Description=SSH tunnel: MinIO for the reverse handler on the new S3
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=s3tunnel
+WorkingDirectory=/opt/elma365_s3_migrator
+ExecStart=/usr/bin/ssh -NT -F /etc/s3gw-tunnel/ssh_config s3-vm
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

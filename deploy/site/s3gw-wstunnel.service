@@ -1,0 +1,16 @@
+# /etc/systemd/system/s3gw-wstunnel.service на ВМ нового S3 (docs/site-reverse.md):
+# принимает от nginx SSH-туннель minio2, пришедший через порт 9443, и отдаёт его sshd этой ВМ.
+[Unit]
+Description=SSH tunnel endpoint behind the new S3's HTTPS port
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=s3gw
+WorkingDirectory=/opt/elma365_s3_migrator
+ExecStart=/opt/elma365_s3_migrator/.venv/bin/python -m s3gw.wstunnel serve
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

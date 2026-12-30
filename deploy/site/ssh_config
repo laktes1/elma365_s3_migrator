@@ -1,0 +1,15 @@
+# /etc/s3gw-tunnel/ssh_config на minio2 (docs/site-reverse.md): SSH внутри HTTPS-порта нового S3.
+# Заменить NEW_S3_HOST:PORT — тот же адрес, что в DST_ENDPOINT файла /etc/s3gw/s3gw.env.
+Host s3-vm
+    User s3tunnel
+    ProxyCommand /opt/elma365_s3_migrator/.venv/bin/python -m s3gw.wstunnel connect wss://NEW_S3_HOST:PORT/.s3gw-tunnel
+    HostKeyAlias s3-vm
+    IdentityFile /etc/s3gw-tunnel/id_ed25519
+    IdentitiesOnly yes
+    BatchMode yes
+    StrictHostKeyChecking yes
+    UserKnownHostsFile /etc/s3gw-tunnel/known_hosts
+    ServerAliveInterval 15
+    ServerAliveCountMax 3
+    ExitOnForwardFailure yes
+    RemoteForward 127.0.0.1:19000 127.0.0.1:9000
